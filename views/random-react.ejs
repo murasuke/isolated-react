@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random Page</title>
+</head>
+<body>
+  <h1>Random Value</h1>
+  <script type="module">
+    import {
+        reactShadowDOMRenderer,
+        RandomApp
+    } from '/react/assets/index.js';
+    const props = { initialValue: <%- JSON.stringify(value) %> };
+    // サーバー側の値を JSON として渡して、React 側でそのまま使えるようにする
+    const css_url = '/react/assets/frontend.css';
+    reactShadowDOMRenderer('root', RandomApp, props, [css_url]);
+  </script>
+
+  <div id="root"></div>
+</body>
+</html>
